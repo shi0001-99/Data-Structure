@@ -18,7 +18,7 @@ TreeNode *Union(TreeNode *N, TreeNode *M) {//加一个字段height
     else { M->parent = N; N->height++; return N; }
 }
 
-TreeNode *Union(TreeNode *N, TreeNode *M) {
+TreeNode *Union(TreeNode *N, TreeNode *M) {//任意两个N,M
     N = Find(N); 
     M = Find(M); 
     if (N==M) return N;
