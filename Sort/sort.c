@@ -138,3 +138,14 @@ void MergePass(int *New, int *R, int len, int n) {
     else
         New[i..n-1] = R[i..n-1];
 }
+
+//迭代的并归排序
+void MergeSort(int *R, int n) {
+    int *New = (int *) calloc(n, sizeof(int));
+    for (int len = 1; len < n; len *= 2) {
+        MergePass(New, R, len, n); // R -> New
+        len *= 2;
+        MergePass(R, New, len, n); // New -> R
+    }
+    free(New);
+}
