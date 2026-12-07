@@ -47,7 +47,18 @@ void InsertionSort(int *R,int length){//稳定的排序
 
 //交换类
 //冒泡  交换相邻的两个数据
-
+void BubbleSort(int *R,int n){
+    int last_swap_pos=n-1;
+    do{
+        int end_bubble_pos=last_swap_pos;
+        for(int j=0;j+1<=end_bubble_pos;j++){
+            for(R[j]>R[j+1]){
+                swap(R,j,j+1);
+                last_swap_pos=j;
+            }
+        }
+    }while(last_swap_pos!=end_bubble_pos);
+}
 //快速  交换相邻的两个数据块
 //找到一个枢纽
 int Partition(int *R,int low,int high){ //时间复杂度O(n)
@@ -77,3 +88,18 @@ int QuickSort(int *R,int low ,int high){ //时间复杂度O(n*logn) 最好/平�
 1.随机选取元素
 2.选取三个元素，取中间值
 */
+
+
+
+
+
+//选择类
+//简单选择排序
+void SelectSort(int *R,int n){//时间O(n^2) 不稳定
+    for(int i=0;i<n;i++){
+        int j=SelectMin(R,n,i);//从i开始的最小值，j是索引
+        swap(R,i,j);
+    }
+}
+//树形选择排序(略)
+//堆排序
