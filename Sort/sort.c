@@ -149,3 +149,18 @@ void MergeSort(int *R, int n) {
     }
     free(New);
 }
+
+
+
+
+//递归的并归排序
+void MergeSort(int *New, int *R, int i, int j) {
+    if (i == j) New[i] = R[i];
+    else {
+        int mid = (i+j)/2;
+        MergeSort(New, R, i, mid);
+        MergeSort(New, R, mid+1, j);
+        Merge(R, New, i, mid, j);
+        New[i..j] = R[i..j];
+    }
+}
