@@ -40,3 +40,40 @@ void InsertionSort(int *R,int length){//稳定的排序
 //希尔排序 逐趟缩小增量  
 //平均时间不确定 最好时间O(nlongn) 
 //不稳定
+
+
+
+
+
+//交换类
+//冒泡  交换相邻的两个数据
+
+//快速  交换相邻的两个数据块
+//找到一个枢纽
+int Partition(int *R,int low,int high){ //时间复杂度O(n)
+    int pivot=R[low];
+    while(low<high){
+        while(low<high && R[high]>=pivot){
+            high--;
+        }
+        R[low]=R[high];
+        while(low<high && R[low]<=pivot){
+            low++;
+        }
+        R[high]=R[low];
+    }
+    R[low]=pivot;
+    return low;
+}
+
+int QuickSort(int *R,int low ,int high){ //时间复杂度O(n*logn) 最好/平均情况logn是树的高度
+    if(low<high){//判断条件
+        int pivot_pos=Partition(R,low,high);
+        QuickSort(R,low,pivot_pos-1);
+        QuickSort(R,pivot_pos+1,high);
+    }
+}
+/*怎么选取避免最坏情况
+1.随机选取元素
+2.选取三个元素，取中间值
+*/
