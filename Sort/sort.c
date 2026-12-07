@@ -115,3 +115,26 @@ void SelectSort(int *R,int n){//三种时间复杂度都是O(n^2) 不稳定
 
 //归并类
 //合并有序子序列
+
+//单个归并操作
+void Merge(int *New, int *R, int l, int m, int n) {//把R搬到New   l是起点，m、n是终点
+    for (int r = l, p = l, q = m+1; p ≤ m && q ≤ n; ++r) {
+        if (R[p] ≤ R[q]) New[r] = R[p++];
+        else New[r] = R[q++];
+    }
+    if (p < m) New[r..n] = R[p..m];
+    if (q < n) New[r..n] = R[q..n];
+}
+
+//一趟归并操作
+void MergePass(int *New, int *R, int len, int n) {
+    int i = 0;
+    while (i + 2 * len < n) {
+        Merge(New, R, i, i + len -1, i + 2*len -1);
+        i += 2*len;
+    }
+    if (i + len < n)
+        Merge(New, R, i, i + len - 1, n - 1);
+    else
+        New[i..n-1] = R[i..n-1];
+}
