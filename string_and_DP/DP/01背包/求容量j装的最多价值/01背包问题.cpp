@@ -75,6 +75,5 @@ int main() {
 
     // 输出dp[N]，即在给定 N 行李空间可以携带的研究材料最大价值
     cout << dp[N] << endl;
-
     return 0;
 }
