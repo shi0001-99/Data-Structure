@@ -56,6 +56,7 @@ int main() {
         }
     }
 
+    
     // 输出结果
     if (dp[maxSteps][dest] == INF) {
         printf("-1\n");
